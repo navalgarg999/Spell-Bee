@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spell Bee</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="container">
+  <h1>🐝 Spell Bee</h1>
+  <p class="subtitle">Voice-powered spelling challenge</p>
+
+  <!-- IDLE: difficulty picker + start button -->
+  <div class="card" data-panel="idle">
+    <p style="margin-bottom:16px;font-weight:500;">Choose difficulty</p>
+    <div class="difficulty-group">
+      <button class="difficulty-btn" data-diff="easy">Easy</button>
+      <button class="difficulty-btn active" data-diff="medium">Medium</button>
+      <button class="difficulty-btn" data-diff="hard">Hard</button>
+    </div>
+    <button class="btn btn-primary" id="start-btn">Start Game</button>
+    <p id="start-error" style="color:#c00;margin-top:12px;font-size:0.85rem;display:none;"></p>
+  </div>
+
+  <!-- PLAYING: mic state + live transcript + result banner -->
+  <div class="card" data-panel="playing">
+    <div class="progress-row">
+      <span id="word-counter">Word — / —</span>
+      <span class="score-badge" id="score-display">Score: 0</span>
+    </div>
+
+    <div class="mic-area">
+      <div class="mic-icon" id="mic-icon">🎙️</div>
+      <div class="state-label" id="state-label">Connecting…</div>
+      <div class="hint-label">Say: "repeat", "hint", or "skip" anytime</div>
+    </div>
+
+    <div class="transcript-box" id="transcript-box" style="display:none;"></div>
+    <div class="result-banner" id="result-banner" style="display:none;"></div>
+    <button class="btn-retry" id="retry-btn" style="display:none;">Try Again (misheard?)</button>
+  </div>
+
+  <!-- GAME OVER: score + correct/missed word chips -->
+  <div class="card" data-panel="gameover">
+    <p style="font-weight:600;text-align:center;">Session complete!</p>
+    <div class="score-big" id="final-score">0</div>
+    <p class="score-label" id="final-label">out of 5</p>
+    <div style="margin-bottom:8px;font-size:0.85rem;color:#555;">Correct</div>
+    <div class="word-list" id="correct-words"></div>
+    <div style="margin-bottom:8px;font-size:0.85rem;color:#555;">Missed</div>
+    <div class="word-list" id="wrong-words"></div>
+    <button class="btn btn-primary" id="play-again-btn" style="margin-top:20px;">Play Again</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

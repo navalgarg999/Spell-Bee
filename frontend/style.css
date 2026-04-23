@@ -1,0 +1,121 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #fafaf5;
+  color: #1a1a1a;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.container { width: 100%; max-width: 480px; padding: 24px; }
+
+h1 { font-size: 2rem; font-weight: 700; text-align: center; margin-bottom: 8px; }
+.subtitle { text-align: center; color: #666; margin-bottom: 32px; font-size: 0.95rem; }
+
+.card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+
+/* ── Idle panel ───────────────────────────────────────────────────────────── */
+
+.difficulty-group { display: flex; gap: 10px; margin-bottom: 24px; }
+
+.difficulty-btn {
+  flex: 1; padding: 10px 0;
+  border: 2px solid #e0e0e0; border-radius: 10px;
+  background: #fff; cursor: pointer;
+  font-size: 0.9rem; font-weight: 500;
+}
+.difficulty-btn.active { border-color: #f5a623; background: #fff8ee; color: #c47d00; }
+
+.btn {
+  width: 100%; padding: 14px;
+  border: none; border-radius: 12px;
+  font-size: 1rem; font-weight: 600; cursor: pointer;
+}
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-primary { background: #f5a623; color: #fff; }
+
+/* ── Playing panel ────────────────────────────────────────────────────────── */
+
+.progress-row {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 20px; font-size: 0.9rem; color: #555;
+}
+.score-badge {
+  background: #eef9f0; color: #2a7a3c;
+  font-weight: 700; padding: 4px 12px; border-radius: 20px;
+}
+
+.mic-area {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 14px; padding: 16px 0;
+}
+.mic-icon {
+  width: 84px; height: 84px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2.2rem; background: #f5f5f5;
+  transition: background 0.2s;
+}
+.mic-icon.bot-speaking {
+  background: #fff3e0;
+  animation: pulse-orange 1.4s ease-in-out infinite;
+}
+.mic-icon.user-speaking {
+  background: #e8f5e9;
+  animation: pulse-green 1s ease-in-out infinite;
+}
+
+@keyframes pulse-orange {
+  0%,100% { box-shadow: 0 0 0 0 rgba(245,166,35,0.4); }
+  50%      { box-shadow: 0 0 0 16px rgba(245,166,35,0); }
+}
+@keyframes pulse-green {
+  0%,100% { box-shadow: 0 0 0 0 rgba(76,175,80,0.4); }
+  50%      { box-shadow: 0 0 0 16px rgba(76,175,80,0); }
+}
+
+.state-label { font-size: 0.95rem; color: #444; text-align: center; font-weight: 500; }
+.hint-label  { font-size: 0.78rem; color: #bbb; text-align: center; }
+
+.transcript-box {
+  background: #f5f5f5; border-radius: 10px; padding: 14px;
+  min-height: 48px; font-size: 0.95rem; color: #333;
+  word-break: break-word; margin-top: 16px;
+}
+.transcript-box.interim { color: #aaa; font-style: italic; }
+
+.result-banner {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 16px; border-radius: 10px;
+  margin-top: 14px; font-weight: 500;
+}
+.result-banner.correct   { background: #e8f5e9; color: #2a7a3c; }
+.result-banner.incorrect { background: #fdecea; color: #b71c1c; }
+
+.btn-retry {
+  width: 100%; margin-top: 10px; padding: 10px;
+  border: 1.5px solid #bbb; border-radius: 10px;
+  background: #fff; color: #555;
+  font-size: 0.9rem; font-weight: 500; cursor: pointer;
+}
+.btn-retry:hover { border-color: #888; color: #222; }
+
+/* ── Game-over panel ──────────────────────────────────────────────────────── */
+
+.score-big { text-align: center; font-size: 3rem; font-weight: 700; color: #f5a623; margin: 16px 0 4px; }
+.score-label { text-align: center; color: #666; margin-bottom: 20px; }
+.word-list { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.word-chip { padding: 4px 12px; border-radius: 20px; font-size: 0.85rem; }
+.word-chip.correct   { background: #e8f5e9; color: #2a7a3c; }
+.word-chip.incorrect { background: #fdecea; color: #b71c1c; }
+
+/* ── Panel visibility ─────────────────────────────────────────────────────── */
+[data-panel] { display: none; }
+[data-panel].active { display: block; }
